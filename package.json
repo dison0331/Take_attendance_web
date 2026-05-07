@@ -1,0 +1,25 @@
+{
+  "name": "roll-call-system",
+  "version": "1.1.0",
+  "description": "Roll-call attendance system with fingerprint collection",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "roll-call",
+    "attendance",
+    "qr-code",
+    "fingerprint",
+    "mariadb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "mariadb": "^3.4.0"
+  }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="loginSection" class="login-page">
+        <div class="login-left">
+            <div class="bg-image">
+                <div class="bg-text">
+                    点名系统
+                    <span>高效管理，智能点名</span>
+                </div>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>登录</h1>
+                    <p>请输入您的账户信息</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="input-wrapper">
+                        <svg class="input-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#98a2b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="#98a2b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" id="username" placeholder="用户名" required>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <svg class="input-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 11H5M19 11C20.1046 11 21 11.8954 21 13V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V13C3 11.8954 3.89543 11 5 11M19 11V9C19 7.89543 18.1046 7 17 7M5 11V9C5 7.89543 5.89543 7 7 7M7 7V5C7 3.89543 7.89543 3 9 3H15C16.1046 3 17 3.89543 17 5V7M7 7H17" stroke="#98a2b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="password" id="password" placeholder="密码" required>
+                    </div>
+
+                    <div class="login-actions">
+                        <div class="action-row">
+                            <button type="submit" class="btn-login">
+                                登录
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="login-divider"></div>
+
+                        <div class="login-footer">
+                            <span>还没有账户？</span>
+                            <a href="javascript:void(0)" onclick="alert('请联系管理员创建账户')">联系管理员</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="app-layout" style="display: none;">
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">点名系统</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="javascript:void(0)" onclick="showTab('create')">
+                    <span class="nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </span>
+                    新增名单
+                </a>
+                <a class="nav-item" href="javascript:void(0)" onclick="showTab('lists')">
+                    <span class="nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </span>
+                    点名列表
+                </a>
+                <a class="nav-item" href="javascript:void(0)" onclick="showTab('records')">
+                    <span class="nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </span>
+                    点名记录
+                </a>
+            </nav>
+            <div class="sidebar-user">
+                <div class="user-avatar">管</div>
+                <div class="user-details">
+                    <span class="user-name">管理员</span>
+                    <span class="user-role">后台管理</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn" title="退出登录">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h2 id="pageTitle">新增点名名单</h2>
+                <p id="pageDesc">创建一个新的点名名单，生成专属二维码</p>
+                <p id="modeIndicator" style="font-size: 12px; margin-top: 8px; color: #98a2b3;"></p>
+            </div>
+
+            <div id="tabCreate" class="tab-content">
+                <div class="card">
+                    <h3>名单信息</h3>
+                    <form id="createListForm">
+                        <div class="form-group">
+                            <label for="listName">名单名称</label>
+                            <input type="text" id="listName" placeholder="请输入名单名称" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberList">名单成员（每行一个姓名）</label>
+                            <textarea id="memberList" rows="10" required placeholder="张三&#10;李四&#10;王五"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            生成名单
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="tabLists" class="tab-content" style="display: none;">
+                <div id="rollCallLists"></div>
+            </div>
+
+            <div id="tabRecords" class="tab-content" style="display: none;">
+                <div id="rollCallRecords"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>点名信息</h2>
+            <div id="qrCode"></div>
+            <p style="margin-top: 16px; color: #344054;">编号：<strong id="rollCallCode" style="color: #1570ef;"></strong></p>
+            <p style="margin-top: 8px; color: #667085; font-size: 14px;">请扫描二维码或输入编号进行点名</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+    function showTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+        const titles = {
+            create: ['新增点名名单', '创建一个新的点名名单，生成专属二维码'],
+            lists: ['点名列表', '管理所有已创建的点名名单'],
+            records: ['点名记录', '查看所有点名记录详情']
+        };
+
+        document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
+        document.getElementById('pageTitle').textContent = titles[tab][0];
+        document.getElementById('pageDesc').textContent = titles[tab][1];
+
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabIndex = { create: 0, lists: 1, records: 2 };
+        navItems[tabIndex[tab]].classList.add('active');
+    }
+    </script>
+</body>
+</html>
